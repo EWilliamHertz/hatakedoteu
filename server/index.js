@@ -310,7 +310,7 @@ app.post("/api/v1/billing/checkout", async (req, res) => {
 
     const session = await stripe.checkout.sessions.create({
       mode: "subscription",
-      payment_method_types: ["card"],
+      allowed_payment_method_types: ["card"],
       customer_email: email,
       line_items: [
         {
